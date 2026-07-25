@@ -54,8 +54,8 @@ ln -s /path/to/aken-skills/skills/rename-chat ~/.claude/skills/rename-chat
 - **可直接使用**：个人学习、研究、非商业试用及非商业项目。
 - **请先联系确认 / 另行授权**：组织或业务场景使用、代客户部署、白标或转售、将本项目或其改版封装为付费插件、API、SaaS，或作为收费课程的核心交付。
 - **服务不随代码免费提供**：本仓按“现状”提供；安装、部署、定制、培训、持续运维、业务咨询及结果保证，均不包含在本许可证内。
-- **署名方式**：`基于 [Aken Skills](https://github.com/akenlabs/aken-skills)，作者 Ken Zhou / AIKS，采用 CC BY-NC 4.0；本版本已作如下改动：[简述]`。
-- **品牌说明**：AIKS、Aken、AkenOps 及各 skill 名称与视觉标识不因本许可证而被授权使用；不得暗示你的项目获得作者官方认证、赞助或合作。
+- **署名方式**：`基于 [Aken Skills](https://github.com/akenlabs/aken-skills)，作者 Ken Zhou / akentech，采用 CC BY-NC 4.0；本版本已作如下改动：[简述]`。
+- **品牌说明**：akentech、Aken、AkenOps 及各 skill 名称与视觉标识不因本许可证而被授权使用；不得暗示你的项目获得作者官方认证、赞助或合作。
 
 本节为中文使用说明，不替代也不修改根目录 `LICENSE`；如有冲突，以 `LICENSE` 的英文正文为准。
 
@@ -63,6 +63,6 @@ ln -s /path/to/aken-skills/skills/rename-chat ~/.claude/skills/rename-chat
 
 ## 作者
 
-Ken Zhou / AIKS · [ken@akenlabs.com](mailto:ken@akenlabs.com)
+Ken Zhou / akentech · [ken@akenlabs.com](mailto:ken@akenlabs.com)
 
 <!-- 待 Ken 确认后可补：会员 / 站点 / 社交媒体链接 -->
