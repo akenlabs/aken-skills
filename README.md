@@ -1,0 +1,68 @@
+# Aken Skills
+
+**给管理者用的 Agent Skills**
+
+个人决策、会话整理、笔记增强：装进 Codex / Claude / WorkBuddy 等 Agent 就能直接调用。
+
+姊妹仓：[AkenOps](https://github.com/akenlabs/akenops)（给团队的经营 Skills）。
+
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+
+## Skill 列表
+
+| Skill                              | 一句话                                                   |
+| ---------------------------------- | ----------------------------------------------------- |
+| [rename-chat](skills/rename-chat/) | 把当前会话标题改成 `yyyymmdd-领域-关键词`；默认 Codex 自动改名，可选启用 Cursor |
+
+> 更多 skill（如笔记增强）会按同一许可证陆续加进本仓。
+
+## 快速开始
+
+### 安装（推荐 · skills.sh / npx）
+
+```bash
+# 安装仓内某一 skill（推荐）
+npx -y skills add akenlabs/aken-skills --skill rename-chat -g -y
+
+# 或交互选择仓内技能
+npx -y skills add akenlabs/aken-skills
+```
+
+说明：`npx` 拉起的是安装器；Skill 本身是仓内目录，不是独立 npm 包。`-g` 装到用户级 skills 目录。
+
+### 安装（手动）
+
+```bash
+# Claude Code 示例
+cp -r skills/rename-chat ~/.claude/skills/rename-chat
+# 或软链到你 clone 后的本仓路径
+ln -s /path/to/aken-skills/skills/rename-chat ~/.claude/skills/rename-chat
+```
+
+在 Agent 里触发（以 rename-chat 为例）：
+
+```text
+/rename-chat
+```
+
+或自然语言：`rename chat`、`改会话名`、`重命名对话`。
+
+## 许可证与使用边界
+
+本项目采用 [CC BY-NC 4.0](LICENSE) 许可证。你可以在遵守许可证的前提下复制、使用和改编本项目；公开发布衍生版本时，请保留来源、附上许可证链接，并清楚说明改动。
+
+- **可直接使用**：个人学习、研究、非商业试用及非商业项目。
+- **请先联系确认 / 另行授权**：组织或业务场景使用、代客户部署、白标或转售、将本项目或其改版封装为付费插件、API、SaaS，或作为收费课程的核心交付。
+- **服务不随代码免费提供**：本仓按“现状”提供；安装、部署、定制、培训、持续运维、业务咨询及结果保证，均不包含在本许可证内。
+- **署名方式**：`基于 [Aken Skills](https://github.com/akenlabs/aken-skills)，作者 Ken Zhou / AIKS，采用 CC BY-NC 4.0；本版本已作如下改动：[简述]`。
+- **品牌说明**：AIKS、Aken、AkenOps 及各 skill 名称与视觉标识不因本许可证而被授权使用；不得暗示你的项目获得作者官方认证、赞助或合作。
+
+本节为中文使用说明，不替代也不修改根目录 `LICENSE`；如有冲突，以 `LICENSE` 的英文正文为准。
+
+需要商业部署、客户项目交付、定制开发、团队培训或书面授权？请联系 [ken@akenlabs.com](mailto:ken@akenlabs.com)，说明使用场景、主体、客户交付范围与预计期限。
+
+## 作者
+
+Ken Zhou / AIKS · [ken@akenlabs.com](mailto:ken@akenlabs.com)
+
+<!-- 待 Ken 确认后可补：会员 / 站点 / 社交媒体链接 -->
