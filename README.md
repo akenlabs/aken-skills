@@ -4,9 +4,19 @@
 
 个人决策、会话整理、笔记增强：装进 Codex / Claude / WorkBuddy 等 Agent 就能直接调用。
 
-姊妹仓：[AkenOps](https://github.com/akenlabs/akenops)（给团队的经营 Skills）。
+姊妹仓：[AkenOps](https://github.com/akenlabs/akenops)（给团队的经营 Skills）。两仓都是 **Skill 合集**：按需装你要用的那一枚即可，**不必整仓安装**。
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+
+## 按需安装（重要）
+
+本仓用 `skills/<name>/` 存放多枚独立 Skill。每一枚都可以单独下载、单独安装；姊妹仓 [AkenOps](https://github.com/akenlabs/akenops) 同样如此。
+
+- **推荐**：`npx … --skill <name>` 只拉你点名的那一枚  
+- **手动**：只拷贝 / 软链 `skills/<name>/` 那一个目录  
+- **不需要**把整个仓库当「全家桶」装进 Agent
+
+仓里以后会陆续增加 Skill；你的环境里装哪些，由你自己选。
 
 ## Skill 列表
 
@@ -21,19 +31,19 @@
 ### 安装（推荐 · skills.sh / npx）
 
 ```bash
-# 安装仓内某一 skill（推荐）
+# 只安装某一枚（推荐；把 rename-chat 换成列表里的 name）
 npx -y skills add akenlabs/aken-skills --skill rename-chat -g -y
 
-# 或交互选择仓内技能
+# 交互选择仓内技能（仍是按枚挑选，不是强制全装）
 npx -y skills add akenlabs/aken-skills
 ```
 
-说明：`npx` 拉起的是安装器；Skill 本身是仓内目录，不是独立 npm 包。`-g` 装到用户级 skills 目录。
+说明：`npx` 拉起的是安装器；Skill 本身是仓内目录，不是独立 npm 包。`-g` 装到用户级 skills 目录。加 `--skill <name>` 即按需单装。
 
 ### 安装（手动）
 
 ```bash
-# Claude Code 示例
+# 只拷你需要的那一枚（Claude Code 示例）
 cp -r skills/rename-chat ~/.claude/skills/rename-chat
 # 或软链到你 clone 后的本仓路径
 ln -s /path/to/aken-skills/skills/rename-chat ~/.claude/skills/rename-chat
