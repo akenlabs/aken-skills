@@ -1,0 +1,23 @@
+{
+  "skill_name": "note-enhance",
+  "evals": [
+    {
+      "id": "agentic-ai-transcript-inline-enhancement",
+      "prompt": "用 note-enhance / 笔记增强，把 notes/agentic-ai/module-1-brief.md 根据 sources/agentic-ai/what-is-agentic-ai-transcript.md 补到每个要点下面，不要另写总结。",
+      "expected_behavior": [
+        "原笔记仍在原位，用户原文未被改写或删除",
+        "每个原编号要点下方有相关扩写",
+        "扩写使用独立的 **AI补充** 区块标题，其下为普通 bullet",
+        "AI 扩写 bullet 未嵌套在用户原 bullet 之下",
+        "依据条使用「原文依据」",
+        "转录依据在可用时使用时间戳范围",
+        "解读标为「合理推断」",
+        "未另建独立总结笔记或总结节"
+      ],
+      "files": [
+        "notes/agentic-ai/module-1-brief.md",
+        "sources/agentic-ai/what-is-agentic-ai-transcript.md"
+      ]
+    }
+  ]
+}
