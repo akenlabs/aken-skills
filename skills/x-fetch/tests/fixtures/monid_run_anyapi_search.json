@@ -1,0 +1,240 @@
+{
+ "provider": "anyapi",
+ "providerName": "AnyAPI",
+ "endpoint": "/twitter.search",
+ "status": "COMPLETED",
+ "input": {
+  "body": {
+   "query": "fxtwitter",
+   "route": "lynx",
+   "max_cost_usd": 0.0004
+  }
+ },
+ "providerResponse": {
+  "httpStatus": 200
+ },
+ "price": {
+  "type": "PER_UNIT_MATRIX",
+  "amount": {
+   "value": 0.0004,
+   "currency": "USD"
+  },
+  "selectors": [
+   {
+    "label": "Route",
+    "key": "route",
+    "in": "body"
+   }
+  ],
+  "variants": [
+   {
+    "when": {
+     "route": "lynx"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.0004,
+      "currency": "USD"
+     }
+    },
+    "label": "lynx · 95.4% uptime · 1.9 s median"
+   },
+   {
+    "when": {
+     "route": "twittrapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00055,
+      "currency": "USD"
+     }
+    },
+    "label": "twittrapi · 60% uptime · 1.2 s median"
+   },
+   {
+    "when": {
+     "route": "getxapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.0006,
+      "currency": "USD"
+     }
+    },
+    "label": "getxapi · 77.2% uptime · 0.9 s median"
+   },
+   {
+    "when": {
+     "route": "tweetapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.0007,
+      "currency": "USD"
+     }
+    },
+    "label": "tweetapi · 83.7% uptime · 1 s median"
+   },
+   {
+    "when": {
+     "route": "badger"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.0021,
+      "currency": "USD"
+     }
+    },
+    "label": "badger · 71.8% uptime · 1.9 s median"
+   },
+   {
+    "when": {
+     "route": "lemur"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00501,
+      "currency": "USD"
+     }
+    },
+    "label": "lemur · 38.4% uptime · 2.2 s median"
+   },
+   {
+    "when": {
+     "route": false
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.0004,
+      "currency": "USD"
+     }
+    },
+    "label": "default · AnyAPI picks the source · listed at lynx's price; a wallet run pays AnyAPI's charge up to max_cost_usd"
+   }
+  ]
+ },
+ "cost": {
+  "value": 0.0004,
+  "currency": "USD"
+ },
+ "resultCount": 1,
+ "billedUnits": 1,
+ "outputSizeBytes": 30122,
+ "output": {
+  "data": {
+   "items": [
+    {
+     "authorBio": null,
+     "authorCreatedUtc": 1415704342,
+     "authorFollowers": 1000,
+     "authorFollowing": null,
+     "authorId": "2000000001",
+     "authorImage": "https://example.com/avatar.jpg",
+     "authorLocation": null,
+     "authorName": "Example User 1",
+     "authorTweetCount": null,
+     "authorUsername": "example_user1",
+     "authorVerificationType": null,
+     "authorVerified": false,
+     "bookmarkCount": 0,
+     "conversationId": "1000000000000000001",
+     "createdUtc": 1797814787,
+     "id": "1000000000000000001",
+     "inReplyToId": null,
+     "inReplyToUserId": null,
+     "inReplyToUsername": null,
+     "isReply": false,
+     "lang": "zh",
+     "likeCount": 0,
+     "media": [],
+     "quoteCount": 0,
+     "quotedPost": null,
+     "replyCount": 0,
+     "retweetCount": 0,
+     "retweetedPost": null,
+     "source": null,
+     "text": "Example reply: this free API works well for me.",
+     "url": "https://x.com/i/web/status/1000000000000000001",
+     "viewCount": null
+    },
+    {
+     "authorBio": null,
+     "authorCreatedUtc": 1606392161,
+     "authorFollowers": 2000,
+     "authorFollowing": null,
+     "authorId": "2000000002",
+     "authorImage": "https://example.com/avatar.jpg",
+     "authorLocation": null,
+     "authorName": "Example User 2",
+     "authorTweetCount": null,
+     "authorUsername": "example_user2",
+     "authorVerificationType": null,
+     "authorVerified": false,
+     "bookmarkCount": 0,
+     "conversationId": "1000000000000000002",
+     "createdUtc": 1797814682,
+     "id": "1000000000000000002",
+     "inReplyToId": null,
+     "inReplyToUserId": null,
+     "inReplyToUsername": null,
+     "isReply": false,
+     "lang": "zh",
+     "likeCount": 1,
+     "media": [],
+     "quoteCount": 0,
+     "quotedPost": null,
+     "replyCount": 5,
+     "retweetCount": 0,
+     "retweetedPost": null,
+     "source": null,
+     "text": "Example post: a short neutral sentence used only as test data.",
+     "url": "https://x.com/i/web/status/1000000000000000002",
+     "viewCount": null
+    },
+    {
+     "authorBio": null,
+     "authorCreatedUtc": 1785567708,
+     "authorFollowers": 3000,
+     "authorFollowing": null,
+     "authorId": "2000000003",
+     "authorImage": "https://example.com/avatar.jpg",
+     "authorLocation": null,
+     "authorName": "Example User 3",
+     "authorTweetCount": null,
+     "authorUsername": "example_user3",
+     "authorVerificationType": null,
+     "authorVerified": false,
+     "bookmarkCount": 0,
+     "conversationId": "1000000000000000003",
+     "createdUtc": 1797814676,
+     "id": "1000000000000000003",
+     "inReplyToId": null,
+     "inReplyToUserId": null,
+     "inReplyToUsername": null,
+     "isReply": false,
+     "lang": "zh",
+     "likeCount": 0,
+     "media": [],
+     "quoteCount": 0,
+     "quotedPost": null,
+     "replyCount": 0,
+     "retweetCount": 0,
+     "retweetedPost": null,
+     "source": null,
+     "text": "Example post: another short neutral sentence for the search fixture.",
+     "url": "https://x.com/i/web/status/1000000000000000003",
+     "viewCount": null
+    }
+   ],
+   "nextCursor": "cur_example"
+  },
+  "found": true
+ }
+}

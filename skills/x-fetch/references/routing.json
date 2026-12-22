@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-21",
+  "notes": "顺序即降级顺序。价格为参考值，以服务商实时标价为准；monid 价格可用 `monid inspect -p <provider> -e <endpoint>` 核对。修改后运行 `python3 scripts/x_fetch.py routes --md > references/routing.md`。",
+  "providers": {
+    "fxtwitter": {"tier": 1, "paid": false, "auth": "无需配置", "docs": "https://docs.fxembed.com/api/introduction/"},
+    "monid": {"tier": 2, "paid": true, "auth": "npm i -g @monid-ai/cli && monid keys add", "docs": "https://monid.ai"},
+    "tikhub": {"tier": 3, "paid": true, "auth": "环境变量 TIKHUB_API_KEY 或配置 providers.tikhub", "docs": "https://tikhub.io/twitter-api"}
+  },
+  "capabilities": {
+    "tweet": {
+      "description": "单条帖子详情，含 X Article 长文与媒体",
+      "routes": [
+        {"id": "fx-status", "provider": "fxtwitter", "enabled": true, "path": "/2/status/{id}", "price_usd": 0, "normalizer": "fx_status", "empty_is_failure": true, "supports_cursor": false, "gaps": [], "verified": "2026-12-21"},
+        {"id": "monid-anyapi-tweet", "provider": "monid", "enabled": true, "monid_provider": "anyapi", "endpoint": "/twitter.tweet", "body": {"url": "https://x.com/i/web/status/{id}", "route": "lynx", "max_cost_usd": 0.00012}, "price_usd": 0.00012, "normalizer": "anyapi_tweet", "empty_is_failure": true, "supports_cursor": false, "gaps": ["无 X Article 全文", "无多码率视频"], "verified": "2026-12-21"},
+        {"id": "tikhub-tweet-detail", "provider": "tikhub", "enabled": true, "path": "/api/v1/twitter/web/fetch_tweet_detail", "params": {"tweet_id": "{id}"}, "price_usd": 0.001, "normalizer": "tikhub_tweet", "empty_is_failure": true, "supports_cursor": false, "gaps": [], "verified": "2026-12-21"}
+      ]
+    },
+    "thread": {
+      "description": "展开作者自己的连续线程",
+      "routes": [
+        {"id": "fx-thread", "provider": "fxtwitter", "enabled": true, "path": "/2/thread/{id}", "price_usd": 0, "normalizer": "fx_thread", "empty_is_failure": true, "supports_cursor": false, "gaps": [], "verified": "2026-12-21"},
+        {"id": "tikhub-tweet-detail-thread", "provider": "tikhub", "enabled": true, "path": "/api/v1/twitter/web/fetch_tweet_detail", "params": {"tweet_id": "{id}"}, "price_usd": 0.001, "normalizer": "tikhub_tweet", "degraded": "thread_root_only", "empty_is_failure": true, "supports_cursor": false, "gaps": ["只返回主帖，不展开线程"], "verified": "2026-12-21"}
+      ]
+    },
+    "profile": {
+      "description": "用户资料",
+      "routes": [
+        {"id": "fx-profile", "provider": "fxtwitter", "enabled": true, "path": "/2/profile/{handle}", "price_usd": 0, "normalizer": "fx_profile", "empty_is_failure": true, "supports_cursor": false, "supports_rest_id": false, "gaps": [], "verified": "2026-12-21"},
+        {"id": "monid-sft-profile", "provider": "monid", "enabled": true, "monid_provider": "sft", "endpoint": "/free/x/profile", "body": {"handle": "{handle}"}, "price_usd": 0, "normalizer": "sft_profile", "empty_is_failure": true, "supports_cursor": false, "supports_rest_id": false, "gaps": ["免费配额 50/小时、200/天（与其他 sft 端点共享）"], "verified": "2026-12-21"},
+        {"id": "tikhub-user-profile", "provider": "tikhub", "enabled": true, "path": "/api/v1/twitter/web/fetch_user_profile", "params": {"screen_name": "{handle}", "rest_id": "{rest_id}"}, "price_usd": 0.001, "normalizer": "tikhub_profile", "empty_is_failure": true, "supports_cursor": false, "supports_rest_id": true, "gaps": [], "verified": "2026-08-08"}
+      ]
+    },
+    "user-tweets": {
+      "description": "用户最近发帖",
+      "routes": [
+        {"id": "fx-statuses", "provider": "fxtwitter", "enabled": true, "path": "/2/profile/{handle}/statuses", "params": {"cursor": "{cursor}", "count": "{count}"}, "price_usd": 0, "normalizer": "fx_list", "empty_is_failure": true, "supports_cursor": true, "supports_rest_id": false, "gaps": ["2026-12-21 实测多次 500，不稳定"], "verified": "2026-12-21"},
+        {"id": "monid-crawl4ai-user-tweets", "provider": "monid", "enabled": true, "monid_provider": "crawl4ai", "endpoint": "/x/user-tweets", "body": {"username": "{handle}", "limit": "{count}"}, "price_usd": 0.00013, "normalizer": "crawl4ai_rows", "empty_is_failure": true, "supports_cursor": false, "supports_rest_id": false, "gaps": ["不支持翻页游标", "返回精简字段，无媒体"], "verified": "2026-12-21"},
+        {"id": "tikhub-user-posts", "provider": "tikhub", "enabled": true, "path": "/api/v1/twitter/web/fetch_user_post_tweet", "params": {"screen_name": "{handle}", "rest_id": "{rest_id}", "cursor": "{cursor}"}, "price_usd": 0.001, "normalizer": "tikhub_list", "empty_is_failure": true, "supports_cursor": true, "supports_rest_id": true, "gaps": [], "verified": "2026-08-08"}
+      ]
+    },
+    "search": {
+      "description": "关键词搜帖",
+      "routes": [
+        {"id": "fx-search", "provider": "fxtwitter", "enabled": false, "path": "/2/search", "params": {"q": "{query}"}, "price_usd": 0, "normalizer": "fx_list", "empty_is_failure": false, "supports_cursor": true, "gaps": ["2026-12-21 返回 503：X 搜索接口受限，暂不可用"], "verified": "2026-12-21"},
+        {"id": "monid-sft-search", "provider": "monid", "enabled": false, "monid_provider": "sft", "endpoint": "/free/x/search", "body": {"query": "{query}", "limit": 10}, "price_usd": 0, "normalizer": "generic_list", "empty_is_failure": false, "supports_cursor": false, "gaps": ["免费但走 Google 索引，非 X 原生搜索；≤10 条；不按时间；from:/lang: 不生效"], "verified": "2026-12-21"},
+        {"id": "monid-anyapi-search", "provider": "monid", "enabled": true, "monid_provider": "anyapi", "endpoint": "/twitter.search", "body": {"query": "{query}", "cursor": "{cursor}", "route": "lynx", "max_cost_usd": 0.0004}, "price_usd": 0.0004, "normalizer": "anyapi_list", "empty_is_failure": false, "supports_cursor": true, "gaps": ["支持 X 高级搜索语法；--type 参数不生效"], "verified": "2026-12-21"},
+        {"id": "tikhub-search", "provider": "tikhub", "enabled": true, "path": "/api/v1/twitter/web/fetch_search_timeline", "params": {"keyword": "{query}", "search_type": "{search_type}", "cursor": "{cursor}"}, "price_usd": 0.001, "normalizer": "tikhub_list", "empty_is_failure": false, "supports_cursor": true, "gaps": [], "verified": "2026-08-08"}
+      ]
+    },
+    "trends": {
+      "description": "趋势话题",
+      "routes": [
+        {"id": "fx-trends", "provider": "fxtwitter", "enabled": true, "path": "/2/trends", "price_usd": 0, "normalizer": "fx_trends", "empty_is_failure": true, "supports_cursor": false, "gaps": ["偶发返回空列表"], "verified": "2026-12-21"},
+        {"id": "monid-anyapi-trends", "provider": "monid", "enabled": true, "monid_provider": "anyapi", "endpoint": "/twitter.trends", "body": {"route": "albatross", "max_cost_usd": 0.00012, "location": "{location}"}, "price_usd": 0.00012, "normalizer": "anyapi_trends", "empty_is_failure": true, "supports_cursor": false, "gaps": [], "verified": "2026-12-21"},
+        {"id": "tikhub-trending", "provider": "tikhub", "enabled": true, "path": "/api/v1/twitter/web/fetch_trending", "price_usd": 0.001, "normalizer": "tikhub_trends", "empty_is_failure": true, "supports_cursor": false, "gaps": [], "verified": "2026-08-08"}
+      ]
+    }
+  }
+}

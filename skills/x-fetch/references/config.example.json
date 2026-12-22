@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "proxy": null,
+  "budget": {"max_cost_per_call_usd": 0.005},
+  "providers": {
+    "fxtwitter": {"enabled": true, "base_url": "https://api.fxtwitter.com"},
+    "monid": {"enabled": true, "bin": "monid", "wait_seconds": 90, "mcp_fallback": false},
+    "tikhub": {"enabled": true, "api_key": "", "env_file": "", "base_url": "https://api.tikhub.io"}
+  },
+  "routing_overrides": {}
+}

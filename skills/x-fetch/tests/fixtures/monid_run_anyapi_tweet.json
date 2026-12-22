@@ -1,0 +1,218 @@
+{
+ "provider": "anyapi",
+ "providerName": "AnyAPI",
+ "endpoint": "/twitter.tweet",
+ "status": "COMPLETED",
+ "input": {
+  "body": {
+   "url": "https://x.com/dotey/status/2134778081307173318",
+   "route": "lynx",
+   "max_cost_usd": 0.00012
+  }
+ },
+ "providerResponse": {
+  "httpStatus": 200
+ },
+ "price": {
+  "type": "PER_UNIT_MATRIX",
+  "amount": {
+   "value": 0.00012,
+   "currency": "USD"
+  },
+  "selectors": [
+   {
+    "label": "Route",
+    "key": "route",
+    "in": "body"
+   }
+  ],
+  "variants": [
+   {
+    "when": {
+     "route": "lynx"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "lynx · 99.7% uptime · 1.1 s median"
+   },
+   {
+    "when": {
+     "route": "search1api"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "search1api · 99.5% uptime · 0.6 s median"
+   },
+   {
+    "when": {
+     "route": "albatross"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "albatross · 98.5% uptime · 0.4 s median"
+   },
+   {
+    "when": {
+     "route": "armadillo"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "armadillo · 99.7% uptime · 0.7 s median"
+   },
+   {
+    "when": {
+     "route": "backchannel"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "backchannel · 99.7% uptime · 1 s median"
+   },
+   {
+    "when": {
+     "route": "badger"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00025,
+      "currency": "USD"
+     }
+    },
+    "label": "badger · 100% uptime · 1.4 s median"
+   },
+   {
+    "when": {
+     "route": "baboon"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00048,
+      "currency": "USD"
+     }
+    },
+    "label": "baboon · 99.7% uptime · 0.7 s median"
+   },
+   {
+    "when": {
+     "route": "twittrapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00049,
+      "currency": "USD"
+     }
+    },
+    "label": "twittrapi · 100% uptime · 0.7 s median"
+   },
+   {
+    "when": {
+     "route": "getxapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00049,
+      "currency": "USD"
+     }
+    },
+    "label": "getxapi · 100% uptime · 0.3 s median"
+   },
+   {
+    "when": {
+     "route": "scrapecreators"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.0012,
+      "currency": "USD"
+     }
+    },
+    "label": "scrapecreators · 100% uptime · 1.3 s median"
+   },
+   {
+    "when": {
+     "route": false
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "default · AnyAPI picks the source · listed at armadillo's price; a wallet run pays AnyAPI's charge up to max_cost_usd"
+   }
+  ]
+ },
+ "cost": {
+  "value": 0.00012,
+  "currency": "USD"
+ },
+ "resultCount": 1,
+ "billedUnits": 1,
+ "outputSizeBytes": 1253,
+ "output": {
+  "found": true,
+  "data": {
+   "authorFollowers": 277730,
+   "authorHandle": "dotey",
+   "authorId": "3178231",
+   "authorImage": "https://pbs.twimg.com/profile_images/561086911561736192/6_g58vEs_normal.jpeg",
+   "authorName": "宝玉",
+   "authorVerificationType": null,
+   "authorVerified": true,
+   "bookmarks": 1459,
+   "conversationId": "2134778081307173318",
+   "createdUtc": 1797805731,
+   "id": "2134778081307173318",
+   "inReplyToId": null,
+   "inReplyToUserId": null,
+   "inReplyToUsername": null,
+   "lang": "zh",
+   "likes": 916,
+   "media": [
+    {
+     "height": 2194,
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaBBAyPW0AAK3FU.jpg",
+     "width": 3834
+    }
+   ],
+   "quotedPost": null,
+   "quotes": 12,
+   "replies": 89,
+   "retweetedPost": null,
+   "retweets": 128,
+   "text": "如果你的 Agent 需要访问 Twitter 内容，包括 X Article 都可以，可以试试 fxtwitter API，开源免费，API 限制是每个 IP 地址每分钟 1000 次请求，普通用途足够了。\n\n只要告诉你的 Agent 用 fxtwitter 请求即可。\n\n相关文档：https://t.co/NNixsQ2Llg\n\n顺便说一下，其实我本来都不知道还可以这么做，之前把 X 链接扔给 Antigravity，居然直接给我抓下来了，回头看了下会话历史，原来是主动用了 fxtwitter 的 API。\n\n不过有的模型并不知道，可能需要主动说一下。",
+   "views": 41395
+  }
+ }
+}

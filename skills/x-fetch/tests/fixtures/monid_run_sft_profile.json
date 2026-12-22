@@ -1,0 +1,42 @@
+{
+ "provider": "sft",
+ "endpoint": "/free/x/profile",
+ "status": "COMPLETED",
+ "outputSizeBytes": 420,
+ "providerResponse": {
+  "httpStatus": 200
+ },
+ "price": {
+  "type": "PER_CALL",
+  "amount": {
+   "value": 0,
+   "currency": "USD"
+  }
+ },
+ "cost": {
+  "value": 0,
+  "currency": "USD"
+ },
+ "billing": {
+  "reportedCost": {
+   "currency": "USD",
+   "value": 0,
+   "unit": "MICRO_DOLLAR"
+  }
+ },
+ "resultCount": 1,
+ "billedUnits": 1,
+ "output": {
+  "handle": "dotey",
+  "displayName": "宝玉",
+  "bio": "AI Engineer, dedicated to learning and disseminating knowledge about AI, software engineering, and engineering management.",
+  "followers": 277724,
+  "following": 1827,
+  "posts": 36128,
+  "verified": true,
+  "avatarUrl": "https://pbs.twimg.com/profile_images/561086911561736192/6_g58vEs_normal.jpeg",
+  "url": "https://x.com/dotey",
+  "location": "Chicago, IL",
+  "joinedAt": "2007-04-02T03:42:14.000Z"
+ }
+}

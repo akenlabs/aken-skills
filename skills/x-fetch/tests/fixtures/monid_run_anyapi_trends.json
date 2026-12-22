@@ -1,0 +1,154 @@
+{
+ "provider": "anyapi",
+ "providerName": "AnyAPI",
+ "endpoint": "/twitter.trends",
+ "status": "COMPLETED",
+ "input": {
+  "body": {
+   "route": "albatross",
+   "max_cost_usd": 0.00012,
+   "limit": 5
+  }
+ },
+ "providerResponse": {
+  "httpStatus": 200
+ },
+ "price": {
+  "type": "PER_UNIT_MATRIX",
+  "amount": {
+   "value": 0.00012,
+   "currency": "USD"
+  },
+  "selectors": [
+   {
+    "label": "Route",
+    "key": "route",
+    "in": "body"
+   }
+  ],
+  "variants": [
+   {
+    "when": {
+     "route": "badger"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "badger · 99.2% uptime · 1 s median"
+   },
+   {
+    "when": {
+     "route": "albatross"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "albatross · 100% uptime · 0.2 s median"
+   },
+   {
+    "when": {
+     "route": "twittrapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00046,
+      "currency": "USD"
+     }
+    },
+    "label": "twittrapi · 97.6% uptime · 0.7 s median"
+   },
+   {
+    "when": {
+     "route": "getxapi"
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00046,
+      "currency": "USD"
+     }
+    },
+    "label": "getxapi · 99.8% uptime · 0.6 s median"
+   },
+   {
+    "when": {
+     "route": false
+    },
+    "price": {
+     "type": "PER_CALL",
+     "amount": {
+      "value": 0.00012,
+      "currency": "USD"
+     }
+    },
+    "label": "default · AnyAPI picks the source · listed at albatross's price; a wallet run pays AnyAPI's charge up to max_cost_usd"
+   }
+  ]
+ },
+ "cost": {
+  "value": 0.00012,
+  "currency": "USD"
+ },
+ "resultCount": 1,
+ "billedUnits": 1,
+ "outputSizeBytes": 720,
+ "output": {
+  "found": true,
+  "data": {
+   "location": "Worldwide",
+   "locationId": "1",
+   "asOfUtc": 1797815058,
+   "items": [
+    {
+     "rank": 1,
+     "name": "Broncos",
+     "query": "Broncos",
+     "isHashtag": false,
+     "promoted": false,
+     "url": "http://twitter.com/search?q=Broncos"
+    },
+    {
+     "rank": 2,
+     "name": "Cowboys",
+     "query": "Cowboys",
+     "isHashtag": false,
+     "promoted": false,
+     "url": "http://twitter.com/search?q=Cowboys"
+    },
+    {
+     "rank": 3,
+     "name": "Bo Nix",
+     "query": "\"Bo Nix\"",
+     "isHashtag": false,
+     "promoted": false,
+     "url": "http://twitter.com/search?q=%22Bo+Nix%22"
+    },
+    {
+     "rank": 4,
+     "name": "Raiders",
+     "query": "Raiders",
+     "isHashtag": false,
+     "promoted": false,
+     "url": "http://twitter.com/search?q=Raiders"
+    },
+    {
+     "rank": 5,
+     "name": "Tevez",
+     "query": "Tevez",
+     "isHashtag": false,
+     "promoted": false,
+     "url": "http://twitter.com/search?q=Tevez"
+    }
+   ]
+  }
+ }
+}
