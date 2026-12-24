@@ -42,7 +42,7 @@
 npx -y skills add akenlabs/aken-skills --skill project-context-builder -g -y
 ```
 
-手动：把本目录拷到 `~/.claude/skills/project-context-builder`（或你使用的 Agent 的 skills 路径）。
+手动：把本目录拷到 `~/.codex/skills/project-context-builder`（或你使用的 Agent 的 skills 路径）。
 
 ## 怎么用
 
