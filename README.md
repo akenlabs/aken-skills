@@ -80,5 +80,3 @@ ln -s /path/to/aken-skills/skills/note-enhance ~/.claude/skills/note-enhance
 ## 作者
 
 Ken Zhou / akentech · [ken@akenlabs.com](mailto:ken@akenlabs.com)
-
-<!-- 待 Ken 确认后可补：会员 / 站点 / 社交媒体链接 -->
