@@ -45,12 +45,12 @@ npx -y skills add akenlabs/aken-skills
 ### 安装（手动）
 
 ```bash
-# 只拷你需要的那一枚（Claude Code 示例）
-cp -r skills/rename-chat ~/.claude/skills/rename-chat
-cp -r skills/note-enhance ~/.claude/skills/note-enhance
-cp -r skills/project-context-builder ~/.claude/skills/project-context-builder
+# 只拷你需要的那一枚（Codex 示例）
+cp -r skills/rename-chat ~/.codex/skills/rename-chat
+cp -r skills/note-enhance ~/.codex/skills/note-enhance
+cp -r skills/project-context-builder ~/.codex/skills/project-context-builder
 # 或软链到你 clone 后的本仓路径
-ln -s /path/to/aken-skills/skills/note-enhance ~/.claude/skills/note-enhance
+ln -s /path/to/aken-skills/skills/note-enhance ~/.codex/skills/note-enhance
 ```
 
 在 Agent 里触发（示例）：
