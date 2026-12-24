@@ -2,7 +2,7 @@
 
 **给管理者用的 Agent Skills**
 
-个人决策、会话整理、笔记增强：装进 Codex / Claude / WorkBuddy 等 Agent 就能直接调用。
+个人决策、会话整理、笔记增强、项目上下文管理：装进 Codex / Claude / WorkBuddy 等 Agent 就能直接调用。
 
 姊妹仓：[AkenOps](https://github.com/akenlabs/akenops)（给团队的经营 Skills）。两仓都是 **Skill 合集**：按需装你要用的那一份即可，**不必整仓安装**。
 
@@ -24,6 +24,7 @@
 | ------------------------------------ | ----------------------------------------------------- |
 | [rename-chat](skills/rename-chat/)   | 把当前会话标题改成 `yyyymmdd-领域-关键词`；默认 Codex 自动改名，可选启用 Cursor（时间块 × PARA Areas，详见 skill README「背后的时间管理」） |
 | [note-enhance](skills/note-enhance/) | 用原始材料增强简要笔记：只补不改；记笔记是为了增援未来的自己（详见 skill README「方法论」）  |
+| [project-context-builder](skills/project-context-builder/) | 给每个项目文件夹搭「00-项目上下文 + 00-项目进度文档」入口，换会话或隔几天重启都能接着做（详见 skill README「方法论」） |
 
 ## 快速开始
 
@@ -33,6 +34,7 @@
 # 只安装某一枚（推荐；把 name 换成列表里的 skill）
 npx -y skills add akenlabs/aken-skills --skill rename-chat -g -y
 npx -y skills add akenlabs/aken-skills --skill note-enhance -g -y
+npx -y skills add akenlabs/aken-skills --skill project-context-builder -g -y
 
 # 交互选择仓内技能（仍是按枚挑选，不是强制全装）
 npx -y skills add akenlabs/aken-skills
@@ -46,6 +48,7 @@ npx -y skills add akenlabs/aken-skills
 # 只拷你需要的那一枚（Claude Code 示例）
 cp -r skills/rename-chat ~/.claude/skills/rename-chat
 cp -r skills/note-enhance ~/.claude/skills/note-enhance
+cp -r skills/project-context-builder ~/.claude/skills/project-context-builder
 # 或软链到你 clone 后的本仓路径
 ln -s /path/to/aken-skills/skills/note-enhance ~/.claude/skills/note-enhance
 ```
@@ -55,9 +58,10 @@ ln -s /path/to/aken-skills/skills/note-enhance ~/.claude/skills/note-enhance
 ```text
 /rename-chat
 /note-enhance
+/project-context-builder
 ```
 
-或自然语言：`rename chat` / `改会话名`；`笔记增强` / `扩写笔记` / `补充笔记`。
+或自然语言：`rename chat` / `改会话名`；`笔记增强` / `扩写笔记` / `补充笔记`；`新建专题文件夹` / `整理项目入口`。
 
 ## 许可证与使用边界
 
