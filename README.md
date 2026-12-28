@@ -2,7 +2,7 @@
 
 **给管理者用的 Agent Skills**
 
-个人决策、会话整理、笔记增强、项目上下文管理、分析可视化：装进 Codex / Claude / WorkBuddy 等 Agent 就能直接调用。
+个人决策、会话整理、笔记增强、项目上下文管理、分析可视化、产品结构线稿：装进 Codex / Claude / WorkBuddy 等 Agent 就能直接调用。
 
 姊妹仓：[AkenOps](https://github.com/akenlabs/akenops)（给团队的经营 Skills）。两仓都是 **Skill 合集**：按需装你要用的那一份即可，**不必整仓安装**。
 
@@ -26,6 +26,7 @@
 | [note-enhance](skills/note-enhance/) | 用原始材料增强简要笔记：只补不改；记笔记是为了增援未来的自己（详见 skill README「方法论」）  |
 | [project-context-builder](skills/project-context-builder/) | 给每个项目文件夹搭「00-项目上下文 + 00-项目进度文档」入口，换会话或隔几天重启都能接着做（详见 skill README「方法论」） |
 | [visualize-html](skills/visualize-html/) | 把读起来费劲的内容画成一页 HTML：时间线、因果链、层级、对照、四象限、条形图、决策分支 |
+| [product-structure-sketch](skills/product-structure-sketch/) | 按毫米尺寸画产品结构线稿（爆炸图、专利风格标注版、侧视尺寸图），打样前和工厂、配色沟通用 |
 
 ## 快速开始
 
@@ -37,6 +38,7 @@ npx -y skills add akenlabs/aken-skills --skill rename-chat -g -y
 npx -y skills add akenlabs/aken-skills --skill note-enhance -g -y
 npx -y skills add akenlabs/aken-skills --skill project-context-builder -g -y
 npx -y skills add akenlabs/aken-skills --skill visualize-html -g -y
+npx -y skills add akenlabs/aken-skills --skill product-structure-sketch -g -y
 
 # 交互选择仓内技能（仍是按枚挑选，不是强制全装）
 npx -y skills add akenlabs/aken-skills
@@ -52,6 +54,7 @@ cp -r skills/rename-chat ~/.codex/skills/rename-chat
 cp -r skills/note-enhance ~/.codex/skills/note-enhance
 cp -r skills/project-context-builder ~/.codex/skills/project-context-builder
 cp -r skills/visualize-html ~/.codex/skills/visualize-html
+cp -r skills/product-structure-sketch ~/.codex/skills/product-structure-sketch
 # 或软链到你 clone 后的本仓路径
 ln -s /path/to/aken-skills/skills/note-enhance ~/.codex/skills/note-enhance
 ```
@@ -63,9 +66,10 @@ ln -s /path/to/aken-skills/skills/note-enhance ~/.codex/skills/note-enhance
 /note-enhance
 /project-context-builder
 /visualize-html
+/product-structure-sketch
 ```
 
-或自然语言：`rename chat` / `改会话名`；`笔记增强` / `扩写笔记` / `补充笔记`；`新建专题文件夹` / `整理项目入口`；`可视化一下` / `做成网页`。
+或自然语言：`rename chat` / `改会话名`；`笔记增强` / `扩写笔记` / `补充笔记`；`新建专题文件夹` / `整理项目入口`；`可视化一下` / `做成网页`；`画个结构线稿` / `打样结构示意图`。
 
 ## 许可证与使用边界
 
