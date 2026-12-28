@@ -34,7 +34,7 @@ allowed-tools:
 python3 -m pip install -r requirements.txt   # 在本 skill 根目录执行
 ```
 
-装完可在本 skill 根目录运行 `python3 tests/test_offline.py` 自检（Windows 用 `py -3`）。
+pip 自动装到用户目录（`--user`）也算装好，不用另建虚拟环境；可用 `python3 -c "import numpy, matplotlib"` 确认。装完可在本 skill 根目录运行 `python3 tests/test_offline.py` 自检（Windows 用 `py -3`）。
 
 如果系统 Python 不允许直接安装，先建虚拟环境（`python3 -m venv .venv`，或 `uv venv`），再安装并用该环境的 python 运行脚本。
 
@@ -73,7 +73,7 @@ python3 "<skill 根目录>/scripts/structure_sketch.py" \
 
 ### 3. 必须视觉自检（不可跳过）
 
-生成完成后，用图片查看工具逐张检查 3 张 PNG：
+生成完成后，用图片查看工具按原尺寸逐张检查 3 张 PNG（线条质量以 SVG 为准）：
 - `<prefix>_exploded_clean.png`：零编号、零虚线、层间距充足无粘连，轮廓线均匀锐利，无隐藏线穿帮；
 - `<prefix>_exploded_patent.png`：编号、指引箭头、对齐虚线与底部图例无重叠裁切；
 - `<prefix>_side_dimensions.png`：各档高度毫米数值加总无误、文字不压线。
@@ -87,7 +87,7 @@ python3 "<skill 根目录>/scripts/structure_sketch.py" \
 
 ## 输出目录规范
 
-- 执行前确认输出目录：向用户确认输出目录；用户没有指定时，先询问保存路径。禁止写入 skill 目录本身。
+- 用户已指定目录就直接用；没指定就先问保存路径。禁止写入 skill 目录本身。
 
 ## 内置预设速查
 
