@@ -18,7 +18,7 @@ npx -y skills add akenlabs/aken-skills --skill visualize-html -g -y
 
 或者把下面这段发给你的 Agent：
 
-> 请从 https://github.com/akenlabs/aken-skills 只安装 skills/visualize-html 到你的 skills 目录，目录名保持 visualize-html。装完后读 SKILL.md，在该目录运行 `python3 tests/test_offline.py`（Windows 用 `py -3`）确认通过。
+> 请从 https://github.com/akenlabs/aken-skills 只安装 skills/visualize-html，目录名保持 visualize-html。可以运行上面的 npx 命令：它装到 `~/.agents/skills`，并为常见 Agent 建链接；如果你不从这些目录读取 Skill，再把它链接到你的 skills 目录。装完后读 SKILL.md，在该目录运行 `python3 tests/test_offline.py`（Windows 用 `py -3`）确认通过。
 
 手动：把本目录拷到 `~/.codex/skills/visualize-html`（或你使用的 Agent 的 skills 路径）。需要 Python 3.9+，只用标准库。
 

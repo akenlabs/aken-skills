@@ -49,6 +49,9 @@
  --vh-destructive:var(--destructive,#f87171);
 }
 .wrap,.wrap *{box-sizing:border-box}
+:root{color-scheme:light dark}
+:root.light,:root[data-theme="light"]{color-scheme:light}
+:root.dark,:root[data-theme="dark"]{color-scheme:dark}
 body{margin:0}
 .wrap h1{font-size:20px;line-height:1.4;margin:4px 0}
 .wrap h2{font-size:15px;margin:26px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--vh-border)}
