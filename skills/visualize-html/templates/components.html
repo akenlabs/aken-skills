@@ -1,0 +1,81 @@
+<!-- 按需复制组件，删除未用组件和本说明。文本中的 <、>、& 分别写成 &lt;、&gt;、&amp;。 -->
+
+<!-- 标题与核心结论：始终保留 -->
+<header>
+ <h1>标题</h1>
+ <p class="sub">项目 · YYYY-MM-DD · 分析稿状态</p>
+ <p class="lead"><b>核心：</b>用一句话写出原分析的核心结论。</p>
+</header>
+
+<!-- 时间线：JSON 路径相对于内容文件所在目录 -->
+<section>
+ <h2>1 · 时间线</h2>
+ <!-- timeline: timeline.json -->
+ <p class="note">图注：说明阴影、关键日期，以及哪些日期是估算。</p>
+</section>
+
+<!-- 公式卡片 -->
+<section>
+ <h2>2 · 公式</h2>
+ <div class="grid">
+  <div class="card"><b>① 公式名称</b><span class="f">结果 = 变量 A × 变量 B</span><small>变量含义、代入值或假设。</small></div>
+  <div class="card"><b>② 公式名称</b><span class="f">结果 = 变量 C + 变量 D</span><small>变量含义、代入值或假设。</small></div>
+ </div>
+</section>
+
+<!-- 决策流程：前置步骤可增减；只有一个判断时删除前置步骤 -->
+<section>
+ <h2>3 · 决策流程</h2>
+ <div class="flow">
+  <div class="step"><b>前置步骤</b><br>说明</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="step"><b>判断条件</b><br>是否满足条件？</div>
+ </div>
+ <div class="branch-arrow" aria-hidden="true">↓</div>
+ <div class="branches">
+  <div class="step ok"><b>是：行动</b><br>说明</div>
+  <div class="step stop"><b>否：行动</b><br>说明</div>
+ </div>
+ <p class="note">图注。</p>
+</section>
+
+<!-- 线性步骤：没有是/否判断时使用 -->
+<section>
+ <h2>4 · 步骤</h2>
+ <div class="flow">
+  <div class="step"><b>第一步</b><br>说明</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="step"><b>第二步</b><br>说明</div>
+ </div>
+</section>
+
+<!-- 对照表：原文没有推荐项时，不添加 hl -->
+<section>
+ <h2>5 · 对照表</h2>
+ <div class="tw"><table>
+  <thead><tr><th>方案</th><th>变量 A</th><th>变量 B</th><th>结果</th></tr></thead>
+  <tbody>
+   <tr class="hl"><td>方案一（推荐）</td><td>数值</td><td>数值</td><td>数值</td></tr>
+   <tr><td>方案二</td><td>数值</td><td>数值</td><td>数值</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">表注：单位、计算口径、估算与假设。</p>
+</section>
+
+<!-- 待拍板事项 -->
+<section>
+ <h2>6 · 待拍板事项</h2>
+ <ul>
+  <li><b>事项</b>：原分析列出的选项或待确认内容。</li>
+ </ul>
+</section>
+
+<!-- 置信度与来源：始终保留 -->
+<section>
+ <h2>7 · 置信度与来源</h2>
+ <ul>
+  <li><b>置信度</b>：沿用原分析的评级；原分析未评级时写「原分析未评级」。</li>
+  <li><b>估算与假设</b>：列出估算、假设和未核实项。</li>
+  <li><b>来源</b>：输入文档名或对话日期，以及原分析引用的来源。</li>
+ </ul>
+</section>

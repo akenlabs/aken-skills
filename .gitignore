@@ -2,3 +2,5 @@
 .env
 *.pem
 review/
+__pycache__/
+*.pyc
