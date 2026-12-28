@@ -1,22 +1,22 @@
-<!-- 按需复制组件，删除未用组件和本说明。文本中的 <、>、& 分别写成 &lt;、&gt;、&amp;。 -->
+<!-- 按需复制组件，删除未用组件和本说明。章节标题按实际内容命名并编号。文本中的 <、>、& 分别写成 &lt;、&gt;、&amp;。 -->
 
 <!-- 标题与核心结论：始终保留 -->
 <header>
  <h1>标题</h1>
- <p class="sub">项目 · YYYY-MM-DD · 分析稿状态</p>
- <p class="lead"><b>核心：</b>用一句话写出原分析的核心结论。</p>
+ <p class="sub">项目 · YYYY-MM-DD · 来源状态</p>
+ <p class="lead"><b>核心：</b>用一句话写出原文的核心结论。</p>
 </header>
 
 <!-- 时间线：JSON 路径相对于内容文件所在目录 -->
 <section>
- <h2>1 · 时间线</h2>
+ <h2>时间线</h2>
  <!-- timeline: timeline.json -->
  <p class="note">图注：说明阴影、关键日期，以及哪些日期是估算。</p>
 </section>
 
 <!-- 公式卡片 -->
 <section>
- <h2>2 · 公式</h2>
+ <h2>公式</h2>
  <div class="grid">
   <div class="card"><b>① 公式名称</b><span class="f">结果 = 变量 A × 变量 B</span><small>变量含义、代入值或假设。</small></div>
   <div class="card"><b>② 公式名称</b><span class="f">结果 = 变量 C + 变量 D</span><small>变量含义、代入值或假设。</small></div>
@@ -25,7 +25,7 @@
 
 <!-- 决策流程：前置步骤可增减；只有一个判断时删除前置步骤 -->
 <section>
- <h2>3 · 决策流程</h2>
+ <h2>决策流程</h2>
  <div class="flow">
   <div class="step"><b>前置步骤</b><br>说明</div>
   <div class="arrow" aria-hidden="true">→</div>
@@ -41,7 +41,7 @@
 
 <!-- 线性步骤：没有是/否判断时使用 -->
 <section>
- <h2>4 · 步骤</h2>
+ <h2>步骤</h2>
  <div class="flow">
   <div class="step"><b>第一步</b><br>说明</div>
   <div class="arrow" aria-hidden="true">→</div>
@@ -49,9 +49,85 @@
  </div>
 </section>
 
+<!-- 关键数字：2–4 个决定结论的数字 -->
+<section>
+ <h2>关键数字</h2>
+ <div class="kpis">
+  <div class="kpi"><b>3.2 万</b><span>指标名称（口径）</span></div>
+  <div class="kpi"><b>14 个月</b><span>指标名称（口径）</span></div>
+ </div>
+</section>
+
+<!-- 因果链：A 导致 B 导致 C；link 写两者的关系，关键环节加 key -->
+<section>
+ <h2>因果链</h2>
+ <div class="chain">
+  <div class="node">起因</div>
+  <div class="link">导致</div>
+  <div class="node key">关键环节</div>
+  <div class="link">所以</div>
+  <div class="node">结果</div>
+ </div>
+</section>
+
+<!-- 层级结构：整体由几部分组成；子项 2–5 个 -->
+<section>
+ <h2>层级结构</h2>
+ <div class="tree">
+  <div class="root">整体</div>
+  <div class="children">
+   <div class="card"><b>部分一</b><ul><li>要点</li></ul></div>
+   <div class="card"><b>部分二</b><ul><li>要点</li></ul></div>
+   <div class="card"><b>部分三</b><ul><li>要点</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 两栏对照：改前/改后、两个做法；原文选定的一栏加 pick。需要逐项对齐的数字用对照表 -->
+<section>
+ <h2>两栏对照</h2>
+ <div class="compare">
+  <div class="col"><b>做法 A</b><ul><li>要点</li></ul></div>
+  <div class="col pick"><b>做法 B（原文选定）</b><ul><li>要点</li></ul></div>
+ </div>
+</section>
+
+<!-- 四象限：按两个维度分类；第一行是纵轴高的一侧，需要优先关注的格子加 hot -->
+<section>
+ <h2>四象限</h2>
+ <div class="matrix">
+  <div class="ylab">影响大</div>
+  <div class="q"><b>影响大 · 可能性低</b>事项</div>
+  <div class="q hot"><b>影响大 · 可能性高</b>事项</div>
+  <div class="ylab">影响小</div>
+  <div class="q"><b>影响小 · 可能性低</b>事项</div>
+  <div class="q"><b>影响小 · 可能性高</b>事项</div>
+  <div></div><div class="xlab">可能性低</div><div class="xlab">可能性高 →</div>
+ </div>
+</section>
+
+<!-- 条形图：几个数值比大小。--w = 数值 ÷ 最大值 × 100%；原文推荐项加 hl -->
+<section>
+ <h2>条形图</h2>
+ <div class="bars">
+  <span>选项一</span><div class="bar hl"><i style="--w:100%"></i></div><span class="v">6.8 万</span>
+  <span>选项二</span><div class="bar"><i style="--w:76%"></i></div><span class="v">5.2 万</span>
+ </div>
+ <p class="note">单位与口径。</p>
+</section>
+
+<!-- 占比条：各部分占整体多少。--w 为占比，合计 100%；颜色 c1–c6 -->
+<section>
+ <h2>占比</h2>
+ <div class="stack"><i class="c1" style="--w:60%"></i><i class="c2" style="--w:40%"></i></div>
+ <div class="legend"><span class="c1">部分一 60%</span><span class="c2">部分二 40%</span></div>
+</section>
+
+<!-- 其他关系（网络、循环等）：写 <svg class="diagram" viewBox="0 0 720 H">，节点不超过 8 个，颜色用 var(--vh-*)，必须预览 -->
+
 <!-- 对照表：原文没有推荐项时，不添加 hl -->
 <section>
- <h2>5 · 对照表</h2>
+ <h2>对照表</h2>
  <div class="tw"><table>
   <thead><tr><th>方案</th><th>变量 A</th><th>变量 B</th><th>结果</th></tr></thead>
   <tbody>
@@ -64,18 +140,18 @@
 
 <!-- 待拍板事项 -->
 <section>
- <h2>6 · 待拍板事项</h2>
+ <h2>待拍板事项</h2>
  <ul>
-  <li><b>事项</b>：原分析列出的选项或待确认内容。</li>
+  <li><b>事项</b>：原文列出的选项或待确认内容。</li>
  </ul>
 </section>
 
 <!-- 置信度与来源：始终保留 -->
 <section>
- <h2>7 · 置信度与来源</h2>
+ <h2>置信度与来源</h2>
  <ul>
-  <li><b>置信度</b>：沿用原分析的评级；原分析未评级时写「原分析未评级」。</li>
+  <li><b>置信度</b>：沿用原文的评级；原文未评级时写「原文未评级」。</li>
   <li><b>估算与假设</b>：列出估算、假设和未核实项。</li>
-  <li><b>来源</b>：输入文档名或对话日期，以及原分析引用的来源。</li>
+  <li><b>来源</b>：输入文档名或对话日期，以及原文引用的来源。</li>
  </ul>
 </section>

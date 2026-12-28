@@ -46,6 +46,12 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.rmtree(Path(result["preview"]).parent)
     assert run(*args).returncode != 0, "must not overwrite"
 
+    # Every component in the template must pass the checker.
+    (tmp / "all.html").write_bytes((ROOT / "templates/components.html").read_bytes())
+    allc = run("build_page.py", str(tmp / "all.html"), "--title", "组件", "--output", str(tmp / "all-out.html"))
+    assert allc.returncode == 0, allc.stderr.decode("utf-8")
+    shutil.rmtree(Path(json.loads(allc.stdout.decode("utf-8"))["preview"]).parent)
+
     blocked = [
         "<script>alert(1)</script>",
         "<!--><script>alert(1)</script>-->",

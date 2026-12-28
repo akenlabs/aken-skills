@@ -25,7 +25,7 @@
 | [rename-chat](skills/rename-chat/)   | 把当前会话标题改成 `yyyymmdd-领域-关键词`；默认 Codex 自动改名，可选启用 Cursor（时间块 × PARA Areas，详见 skill README「背后的时间管理」） |
 | [note-enhance](skills/note-enhance/) | 用原始材料增强简要笔记：只补不改；记笔记是为了增援未来的自己（详见 skill README「方法论」）  |
 | [project-context-builder](skills/project-context-builder/) | 给每个项目文件夹搭「00-项目上下文 + 00-项目进度文档」入口，换会话或隔几天重启都能接着做（详见 skill README「方法论」） |
-| [visualize-html](skills/visualize-html/) | 把一段长分析做成一页 HTML：时间线、公式、决策分支、对照表，方便看清再拍板 |
+| [visualize-html](skills/visualize-html/) | 把读起来费劲的内容画成一页 HTML：时间线、因果链、层级、对照、四象限、条形图、决策分支 |
 
 ## 快速开始
 

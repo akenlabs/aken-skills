@@ -1,12 +1,12 @@
 # visualize-html
 
-**把一段长分析做成一页能拍板的 HTML。**
+**把读起来费劲的内容，画成一页看一眼就懂的 HTML。**
 
 属于 [Aken Skills](https://github.com/akenlabs/aken-skills)：给管理者用的 Agent Skills。
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey.svg)](https://github.com/akenlabs/aken-skills/blob/main/LICENSE)
 
-把一段 AI 分析（对话回答或 Markdown）做成一页自包含 HTML：时间线、公式、决策分支、对照表。适合结论藏在长文里、时间节点和判断条件看不清的情况。
+AI 给的回答、分析或方案很长，读完还是理不清时，让它画成一页：时间线、因果链、层级结构、两栏对照、四象限、条形图、公式、决策分支。适合内容里有先后、因果、组成、对比或数字的情况。
 
 它是一个 Agent Skill：你让 Agent 做，Agent 按 `SKILL.md` 执行。短回答不需要用它。
 
@@ -24,13 +24,13 @@ npx -y skills add akenlabs/aken-skills --skill visualize-html -g -y
 
 ## 使用
 
-> 把上面这段分析可视化一下。
+> 把上面这段可视化一下。
 
 页面保存到项目的 `doc/`，用浏览器打开。在 T3 Code 里还能内联展示。
 
 ## 分享前请检查
 
-页面会原样包含你的分析内容。发给别人之前，删掉或替换其中的经营数据、客户和供应商信息。也请核对页面里的数字与原文一致。
+页面会原样包含你给的内容。发给别人之前，删掉或替换其中的经营数据、客户和供应商信息。也请核对页面里的数字与原文一致。
 
 ## 许可证与使用边界
 
